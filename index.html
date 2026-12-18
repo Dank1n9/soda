@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>星野放学后的快乐水</title>
+  <meta name="description" content="星野放学后的快乐水 —— 把 Wallpaper Engine 场景搬到浏览器里实时渲染。">
+  <meta name="theme-color" content="#1a100b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a100b'/%3E%3Cpath d='M16 6c4 3 7 7 7 11a7 7 0 1 1-14 0c0-4 3-8 7-11z' fill='%23f0b27a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="星野放学后的快乐水 动态壁纸" role="img"></canvas>
+
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <h1 class="loader-title">星野放学后的快乐水</h1>
+      <p class="loader-sub">把壁纸装进浏览器</p>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p id="loader-tip" class="loader-tip">正在搬运画面…</p>
+    </div>
+  </div>
+
+  <div id="fallback" class="fallback" hidden>
+    <img src="assets/scene.webp" alt="星野放学后的快乐水">
+    <p>当前浏览器不支持 WebGL2，已显示静态图。</p>
+  </div>
+
+  <footer id="bar" class="bar">
+    <div class="bar-title">
+      <h1>星野放学后的快乐水</h1>
+      <p>Wallpaper Engine 场景 · 网页复刻<span class="credit">原画 <a href="https://www.pixiv.net/artworks/51593577" target="_blank" rel="noopener noreferrer">pixiv 51593577</a> · AI 生成</span></p>
+    </div>
+    <div class="bar-controls">
+      <button id="btn-pause" type="button" class="btn" aria-pressed="false" title="空格键">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="ico-play" d="M8 5l11 7-11 7z"/></svg>
+        <span>暂停</span>
+      </button>
+      <button id="btn-leaves" type="button" class="btn is-on" aria-pressed="true" title="L 键">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4c-8 0-13 4-13 10 0 2 .6 3.6 1.6 4.8L5 21.4l1.2 1.2 2.7-2.7C10.3 20.6 11.6 21 13 21c5.5 0 8-5 6-17zm-1.4 2.2c1.3 7.8-.4 12.4-4.6 12.4-1 0-1.9-.3-2.7-.9 3.6-2 5.4-5.6 5.9-9.4-.9 3.4-3 6.2-6.6 8-1.2-1.2-1.6-2.6-1.6-4.3 0-4.4 3.4-7.6 9.6-7.8z"/></svg>
+        <span>落叶</span>
+      </button>
+      <button id="btn-full" type="button" class="btn" title="F 键">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
